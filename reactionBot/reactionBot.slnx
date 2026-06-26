@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="reactionBot.vcxproj" Id="dc3145a5-105d-458b-afdc-904ae05174c7" />
+</Solution>
