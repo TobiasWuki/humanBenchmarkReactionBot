@@ -56,32 +56,25 @@ void clicker::clickerBot(int pixelX, int pixelY, int screenWidth, int screenHeig
 	BITMAPINFOHEADER infoHeader = { 0 };
 	infoHeader.biSize = sizeof(BITMAPINFOHEADER);
 	infoHeader.biWidth = 1;
-	infoHeader.biHeight = -1; // 1x1 Pixel von oben nach unten
+	infoHeader.biHeight = -1; 
 	infoHeader.biPlanes = 1;
-	infoHeader.biBitCount = 32; // 4 Bytes (BGRA)
+	infoHeader.biBitCount = 32; 
 	infoHeader.biCompression = BI_RGB;
 
-	// Ein winziges Array für genau 4 Bytes
 	unsigned char rgbPixel[4] = { 0 };
 
 
 
-	// 2. Die ultraschnelle Schleife
 	while (zaehler < 5) {
 
-		// Schieße das 1x1 Foto exakt an der gemessenen Mauskoordinate
 		BitBlt(hMemoryDC, 0, 0, 1, 1, hScreenDC, pixelX, pixelY, SRCCOPY);
 
-		// Pixel auslesen (Dauert bei 1 Pixel praktisch 0 Nanosekunden)
 		GetDIBits(hMemoryDC, hBitmap, 0, 1, rgbPixel, (BITMAPINFO*)&infoHeader, DIB_RGB_COLORS);
 
-		// Win32 GDI speichert im Format BGRA (Blau, Gruen, Rot, Alpha):
 		int blau = rgbPixel[0];
 		int gruen = rgbPixel[1];
 		int rot = rgbPixel[2];
 
-		// 3. Human Benchmark GRÜN prüfen
-		// Das Gruen von Human Benchmark ist sehr hell (G ca. 219, R ca. 75)
 		if (gruen > 180 && rot < 120) [[likely]] {
 
 			sendeClick(pixelX, pixelY, screenWidth, screenHeight);
@@ -97,7 +90,6 @@ void clicker::clickerBot(int pixelX, int pixelY, int screenWidth, int screenHeig
 		Sleep(1);
 	}
 
-	// 4. Speicher sofort sauber freigeben
 	DeleteObject(hBitmap);
 	DeleteDC(hMemoryDC);
 	ReleaseDC(NULL, hScreenDC);
